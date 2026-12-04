@@ -11,23 +11,31 @@
 <meta property="og:image" content="https://isabelaabdenor.com.br/img/zei/capa.webp">
 <meta property="og:url" content="https://isabelaabdenor.com.br/zei.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f2f2">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  /* fonte dos títulos: Archivo Black, um pouco larga (escolhida pela Isabela); textos continuam em Satoshi */
+  :root { --display: "Archivo", "Satoshi", Arial, sans-serif; }
+  h1, h2, h3, .name, .ov-word, .poster, .marquee span, .wordmark, .facts b, .card .title, .numbers b, .funnel b, .next b, .comp .big, .comp .card, .index .t, .count, .ph .run, .ph .name, .slot b, .porta b { font-weight: 900 !important; font-stretch: 115%; letter-spacing: -.035em !important; }
+  .name em, .path h2 em, .ov-word.serif, .ov-word.final em, .marquee span:nth-child(even), .hero h1 .it, .head h2 em, .contact h2 em, .wordmark .light, .comp .big span:nth-child(even), .comp .c2 b { font-weight: 300 !important; }
+  h3, .case h3, .doc h3, .work h3 { letter-spacing: -.02em !important; font-stretch: 105%; }
+  .wordmark { font-size: clamp(2rem, 9.6vw, 9rem); }
+</style>
 <link rel="alternate" hreflang="pt-BR" href="https://isabelaabdenor.com.br/zei.html">
 <link rel="alternate" hreflang="en" href="https://isabelaabdenor.com.br/en/zei.html">
 <link rel="alternate" hreflang="x-default" href="https://isabelaabdenor.com.br/zei.html">
-<meta name="theme-color" content="#0b0b0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=2">
 </head>
-<body style="--accent: #4f8dff">
+<body style="--accent: #ff4f12">
 
 <header class="bar">
   <div class="wrap">
-    <a class="me" href="index.html">Isabela Abdenor</a>
+    <a class="me" href="./">Isabela Abdenor</a>
     <nav aria-label="Principal">
-      <a href="index.html#cases">Cases</a>
-      <a href="index.html#sobre">Sobre</a>
+      <a href="ux.html#cases">Cases</a>
+      <a href="ux.html#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
     <div class="right">
@@ -41,7 +49,7 @@
   <div class="glow" aria-hidden="true"></div>
 
   <section class="case-top wrap">
-    <a class="back" href="index.html#cases">← Todos os cases</a>
+    <a class="back" href="ux.html#cases">← Todos os cases</a>
     <div class="tags"><span class="seal curso">Projeto de curso</span><span class="yr">Criado em 2024 · revisado em 2026</span></div>
     <h1>Revisão de um app de lista de compras</h1>
     <p class="lead">O Zei foi criado em 2024 por Robert Rodrigues, num projeto de curso em que ajudei na pesquisa. Em 2026, voltei a ele sozinha: troquei números sem fonte por dados públicos, olhei os concorrentes e avaliei as telas. A revisão mostrou que o app prometia demais.</p>
@@ -236,6 +244,7 @@
   </div>
 </main>
 
-<script src="case.js?v=2"></script>
+<script src="case.js?v=3"></script>
+<script src="fx.js"></script>
 </body>
 </html>

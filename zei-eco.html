@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zei Eco: extensão de marca — Isabela Abdenor</title>
+<meta name="description" content="Zei Eco: uma ecobag de tecido PET reciclado para o Zei, com campanha no Instagram, na rua e no app. Design gráfico e direção de arte de Isabela Abdenor.">
+<meta name="theme-color" content="#f7f8fb">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --bg: #f7f8fb; --surface: #eceff6; --line: #dde2ee; --text: #14182a; --muted: #3d4459; --dim: #646b80;
+    --marca: #1859fb; --marinho: #2d354a; --display: "Archivo", Arial, sans-serif; --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+    --max: 1840px; --gutter: clamp(12px, 1.4vw, 24px); --gap: clamp(8px, .8vw, 14px); --ease: cubic-bezier(.22, 1, .36, 1); --cortina: cubic-bezier(.65, 0, .35, 1); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1.06rem; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--marca); outline-offset: 4px; border-radius: 6px; }
+  .wrap { width: min(calc(100% - 2 * var(--gutter)), var(--max)); margin-inline: auto; }
+  .rotulo { font-size: .78rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); }
+  h1, h2, h3 { text-wrap: balance; } p, li, dd, figcaption { text-wrap: pretty; }
+
+  /* barra */
+  .bar { position: sticky; top: 0; z-index: 30; background: rgba(247, 248, 251, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .bar.rolou { border-bottom-color: var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; font-size: .92rem; }
+  .bar .me { font-weight: 500; white-space: nowrap; }
+  .bar nav { display: flex; gap: 1.6rem; color: var(--muted); }
+  .bar nav a:hover { color: var(--marca); }
+  .bar .dir { display: flex; gap: .6rem; align-items: center; }
+  .chave { display: inline-flex; padding: 2px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .chave a { padding: .2rem .7rem; border-radius: 999px; font-size: .82rem; color: var(--muted); }
+  .chave a[aria-current] { background: var(--marca); color: #fff; }
+  .chave.lang a[aria-current] { background: var(--text); color: #fff; }
+
+  /* blocos de mídia: a cortina abre de baixo para cima quando aparecem */
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .m { position: relative; margin: 0; grid-column: 1 / -1; }
+  .m .dentro { position: relative; overflow: hidden; aspect-ratio: var(--ar, 16/9); border-radius: 4px; background: var(--surface); isolation: isolate;
+    clip-path: inset(100% 0 0 0); transition: clip-path 1.6s var(--cortina); }
+  .m.in .dentro { clip-path: inset(0 0 0 0); }
+  /* as peças aparecem inteiras, na proporção original: sem zoom e sem corte */
+  .m .dentro > img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1.6s var(--ease) .2s; }
+  .m.in .dentro > img { opacity: 1; }
+  .par { grid-column: 1 / -1; display: grid; grid-template-columns: var(--cols); gap: var(--gap); align-items: start; }
+  /* cada peça cabe inteira na altura da tela: as altas ficam centralizadas, nunca cortadas */
+  .grade > .peca { width: 100%; max-width: calc(86svh * var(--ar)); margin-inline: auto; }
+  .par { width: 100%; max-width: calc(86svh * var(--soma) + var(--gap)); margin-inline: auto; }
+  .par > .m { grid-column: auto; }
+  /* o briefing é texto: largura de leitura, na altura que precisar */
+  .grade > .peca.texto { max-width: 880px; }
+  /* no celular a imagem do briefing ficaria ilegível: ali ele aparece como texto */
+  .so-cel { display: none; }
+  @media (max-width: 860px) { .peca.texto { display: none; } .so-cel { display: block; } .grade:has(> .peca.texto:only-child) { display: none; } } .peca.texto .dentro { background: #fff; }
+  .m figcaption { margin-top: .6rem; font-size: .82rem; color: var(--dim); }
+
+  /* banner do topo: o logo se monta letra por letra sobre o azul */
+  .topo-z .dentro { background: var(--marca); clip-path: none; container-type: inline-size; }
+  .topo-z .luz { position: absolute; inset: -20%; z-index: 0; pointer-events: none;
+    background: radial-gradient(32% 42% at 30% 30%, rgba(120, 170, 255, .55), transparent 70%), radial-gradient(36% 46% at 72% 74%, rgba(10, 40, 190, .55), transparent 70%);
+    animation: luzAnda 18s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  @keyframes luzAnda { from { transform: translate(-3%, -2%) rotate(0deg); } to { transform: translate(3%, 2%) rotate(8deg); } }
+  .topo-z .grao { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.6'/%3E%3C/svg%3E"); }
+  .logo-z { position: absolute; z-index: 2; left: 50%; top: 50%; width: 46cqw; height: auto; translate: -50% -50%; overflow: visible; fill: #fff; }
+  .logo-z .lt { transform-box: fill-box; transform-origin: 50% 50%; }
+  .logo-z .l-z, .logo-z .l-e, .logo-z .l-i { transform: translateY(115%); transition: transform 1.7s var(--ease); transition-delay: calc(.35s + var(--k) * .16s); }
+  .logo-z .l-pingo { transform: translateY(-140%); opacity: 0; transition: transform 1.5s var(--ease) 1.05s, opacity .9s ease 1.05s; }
+  .logo-z .l-eco { transform: translateX(-120%); transition: transform 1.6s var(--ease); transition-delay: calc(1.35s + var(--k) * .14s); }
+  .topo-z.monta .logo-z .lt { transform: none; opacity: 1; }
+  /* depois de montado, o logo respira devagar */
+  .topo-z.pronto .logo-z { animation: respira 9s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  @keyframes respira { from { scale: 1; } to { scale: 1.025; } }
+  .topo-z:not(.ativo) .luz, .topo-z:not(.ativo) .logo-z { animation-play-state: paused; }
+
+  /* fecho: o carrinho do Zei entra rolando, freia devagar e se acomoda no centro */
+  .fecho .dentro { background: var(--marca); clip-path: none; container-type: inline-size; }
+  .fecho .luz { position: absolute; inset: -20%; pointer-events: none;
+    background: radial-gradient(34% 50% at 70% 40%, rgba(120, 170, 255, .45), transparent 70%), radial-gradient(40% 50% at 25% 80%, rgba(10, 40, 190, .5), transparent 70%); }
+  .fecho { --cw: 15cqw; }
+  .carrinho { position: absolute; left: 50%; top: 50%; width: var(--cw); translate: -50% -50%; overflow: visible; fill: #fff;
+    transform: translateX(-75cqw); transition: transform 3.2s cubic-bezier(.16, 1, .3, 1); }
+  .ca-corpo { transform-box: view-box; }
+  .fecho.roda .carrinho { transform: none; }
+  .fecho.roda .ca-corpo { animation: freia 3.2s cubic-bezier(.45, 0, .55, 1) both; }
+  @keyframes freia { 0%, 30% { rotate: 0deg; } 62% { rotate: 4deg; } 100% { rotate: 0deg; } }
+  .fecho .chao { position: absolute; left: 50%; top: calc(50% + var(--cw) * (var(--chao) - var(--alto) / 2)); width: calc(var(--cw) * 1.8); height: 1px; translate: -50% 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); transform: scaleX(0); transform-origin: 0 50%;
+    transition: transform 2.6s cubic-bezier(.22, 1, .36, 1) .3s; }
+  .fecho.roda .chao { transform: scaleX(1); }
+  .cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(24px, 5vw, 90px); padding: clamp(26px, 3.6vw, 48px) 0 clamp(44px, 6vw, 96px); }
+  .cab h1 { margin: 0; font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: clamp(2.2rem, 4.4vw, 5rem); line-height: .93; letter-spacing: -.045em; }
+  .cab h1 span { display: block; color: var(--marca); font-weight: 300; }
+  .cab p { margin: 0 0 1em; color: var(--muted); font-size: clamp(1.08rem, 1.45vw, 1.45rem); line-height: 1.5; max-width: 56ch; }
+  .cab p strong { color: var(--text); font-weight: 500; }
+  details summary { cursor: pointer; color: var(--marca); font-weight: 500; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  .ficha { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.6rem; margin: 1rem 0 0; font-size: .95rem; }
+  .ficha dt { color: var(--dim); } .ficha dd { margin: 0; }
+  .meio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem clamp(24px, 5vw, 90px); padding: clamp(56px, 8vw, 130px) 0 clamp(28px, 4vw, 56px); }
+  .meio p { margin: 0; font-size: clamp(1.3rem, 2.4vw, 2.5rem); line-height: 1.25; letter-spacing: -.02em; max-width: 30ch; }
+  .meio p span { color: var(--dim); }
+
+  /* paleta: as cores entram uma a uma, como faixas de tecido */
+  .paleta { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); }
+  .cor { position: relative; aspect-ratio: 3 / 4; border-radius: 4px; background: var(--c); color: var(--t, #fff); padding: clamp(12px, 1.6vw, 22px);
+    display: flex; flex-direction: column; justify-content: space-between; clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--cortina); transition-delay: calc(var(--k) * .12s); }
+  .paleta.in .cor { clip-path: inset(0 0 0 0); }
+  .cor b { font-family: var(--display); font-weight: 700; font-size: clamp(.95rem, 1.3vw, 1.3rem); letter-spacing: -.01em; }
+  .cor span { font-size: .82rem; letter-spacing: .04em; opacity: .8; }
+
+  .blocos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4rem clamp(20px, 3vw, 48px); }
+  .bloco { padding: clamp(14px, 1.4vw, 20px) clamp(4px, 1vw, 18px) 0 0; border-top: 1px solid var(--text);
+    opacity: 0; translate: 0 24px; transition: opacity 1.2s var(--ease), translate 1.4s var(--ease); transition-delay: calc(var(--k) * .12s); }
+  .blocos.in .bloco { opacity: 1; translate: 0 0; }
+  .bloco .num { font-size: .8rem; font-weight: 500; letter-spacing: .05em; color: var(--marca); font-variant-numeric: tabular-nums; }
+  .bloco h3 { margin: 2.4rem 0 .6rem; font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
+  .bloco p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.55; max-width: 34ch; }
+
+  .creditos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: clamp(80px, 10vw, 140px); padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+  .creditos dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 1rem clamp(24px, 4vw, 64px); justify-content: start; }
+  .creditos dt { font-size: .78rem; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+  .creditos dd { margin: .2rem 0 0; }
+  .navega { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: clamp(48px, 6vw, 80px) 0 40px; }
+  .navega a { display: block; padding: clamp(22px, 3vw, 36px); border-radius: 4px; background: var(--surface); transition: background .4s; }
+  .navega a:hover { background: #dfe6f7; } .navega a:hover b { color: var(--marca); }
+  .navega small { display: block; color: var(--dim); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+  .navega b { display: block; margin-top: .4rem; font-family: var(--display); font-weight: 900; font-stretch: 110%; font-size: clamp(1.4rem, 2.6vw, 2.4rem); letter-spacing: -.03em; line-height: 1; transition: color .3s; }
+  .navega a:last-child { text-align: right; }
+  .rodape { display: flex; justify-content: space-between; gap: 1rem; padding: 0 0 40px; color: var(--dim); font-size: .85rem; }
+
+  @media (max-width: 860px) {
+    .bar nav { display: none; }
+    .m .dentro { aspect-ratio: var(--ar-m, var(--ar, 16/9)); }
+    .par { grid-template-columns: 1fr; max-width: none; } .grade > .peca { max-width: none; }
+    .logo-z { width: 74cqw; }
+    .fecho { --cw: 34cqw; }
+    .cab, .meio { grid-template-columns: 1fr; }
+    .paleta { grid-template-columns: repeat(5, minmax(0, 1fr)); } .cor { aspect-ratio: 1 / 2.2; padding: 10px 8px; } .cor b { font-size: .8rem; } .cor span { font-size: .68rem; }
+    .blocos { grid-template-columns: 1fr 1fr; } .bloco h3 { margin-top: 1.4rem; }
+    .navega { grid-template-columns: 1fr; } .navega a:last-child { text-align: left; }
+    .creditos dl { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .blocos { grid-template-columns: 1fr; } .cor b { writing-mode: vertical-rl; rotate: 180deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .m .dentro, .m .dentro > img, .cor, .bloco, .logo-z .lt { transition: none !important; clip-path: none !important; opacity: 1 !important; translate: none !important; transform: none !important; }
+    .topo-z .luz, .topo-z .logo-z { animation: none !important; }
+    .carrinho, .ca-corpo, .fecho .chao { transition: none !important; animation: none !important; transform: none !important; }
+  }
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://isabelaabdenor.com.br/zei-eco.html">
+<link rel="alternate" hreflang="en" href="https://isabelaabdenor.com.br/en/zei-eco.html">
+<link rel="alternate" hreflang="x-default" href="https://isabelaabdenor.com.br/zei-eco.html">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="./">Isabela Abdenor</a>
+    <nav aria-label="Principal"><a href="design.html#projetos">Projetos</a><a href="design.html#sobre">Sobre</a><a href="design.html#contato">Contato</a></nav>
+    <div class="dir">
+      <span class="chave" aria-label="Área"><a href="ux.html">UX/UI</a><a aria-current="true" href="design.html">Gráfico</a></span>
+      <span class="chave lang" aria-label="Idioma"><a aria-current="true" href="#">PT</a><a href="en/zei-eco.html" lang="en" hreflang="en">EN</a></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grade wrap" style="padding-top: var(--gap)">
+    <figure class="m topo-z in" style="--ar:16/9;--ar-m:4/5"><div class="dentro"><div class="luz" aria-hidden="true"></div><div class="grao" aria-hidden="true"></div><svg class="logo-z" viewBox="0 0 475 205" role="img" aria-label="Logo Zei Eco"><defs><clipPath id="corte-zei"><rect x="0" y="-40" width="475" height="185.0"/></clipPath><clipPath id="corte-i"><rect x="0" y="0" width="475" height="140.5"/></clipPath><clipPath id="corte-eco"><rect x="239.2" y="0" width="475" height="205"/></clipPath></defs><g clip-path="url(#corte-zei)"><path class="lt l-z" style="--k:0" d="M39.50 52.00 L38.75 52.50 L36.38 55.25 L26.88 67.38 L24.12 70.50 L23.75 71.38 L21.00 74.38 L19.62 76.38 L19.62 77.88 L20.38 79.12 L21.12 79.62 L22.50 79.88 L46.62 79.88 L48.00 81.25 L48.00 83.12 L14.25 137.88 L13.62 140.50 L13.88 142.12 L15.12 143.50 L16.75 143.88 L73.25 143.75 L75.75 141.38 L76.00 140.75 L77.62 139.00 L80.12 135.50 L82.88 132.38 L92.75 119.62 L93.38 118.25 L93.38 117.62 L92.38 116.12 L90.88 115.62 L63.62 115.75 L62.00 114.62 L61.38 112.88 L62.12 111.12 L64.75 107.25 L68.00 101.38 L73.75 92.50 L76.00 88.38 L77.50 86.38 L78.00 85.12 L82.75 77.88 L86.00 72.25 L86.75 71.50 L87.00 70.62 L90.12 65.50 L92.88 61.50 L95.50 56.62 L95.50 53.75 L94.50 52.25 L93.12 51.88Z"/><path class="lt l-e" style="--k:1" d="M176.38 51.00 L169.50 49.12 L160.62 48.00 L151.00 48.12 L144.25 49.12 L141.62 50.00 L140.12 50.12 L135.88 51.88 L134.62 52.12 L130.50 54.00 L124.00 58.12 L118.12 63.12 L114.50 67.38 L111.12 72.38 L109.88 75.25 L109.00 76.50 L108.12 78.62 L107.88 80.00 L107.00 81.75 L106.12 85.00 L105.00 92.00 L104.88 99.62 L105.12 103.50 L107.12 112.38 L107.88 113.88 L108.12 115.12 L111.12 121.25 L115.12 127.12 L119.12 131.50 L121.62 133.75 L125.50 136.75 L130.25 139.62 L131.50 140.00 L134.75 141.75 L140.38 143.75 L141.75 143.88 L143.12 144.38 L144.25 144.25 L145.75 142.88 L154.00 132.38 L154.88 131.62 L156.38 129.50 L163.75 120.75 L163.62 119.88 L159.50 120.50 L154.62 120.50 L150.88 120.00 L145.62 117.75 L143.38 116.00 L140.12 112.25 L138.12 108.25 L137.50 105.88 L137.75 105.00 L138.38 104.38 L207.38 104.38 L208.50 103.62 L209.00 99.50 L209.00 92.38 L208.62 88.62 L208.00 86.88 L207.75 84.25 L206.88 81.38 L206.25 80.25 L205.62 78.00 L202.75 72.12 L200.75 69.00 L197.50 64.88 L191.00 58.88 L187.50 56.25 L183.88 54.25ZM138.12 85.62 L140.00 81.62 L141.25 79.88 L143.75 77.12 L145.38 75.88 L148.62 74.00 L150.25 73.75 L151.75 73.12 L154.88 72.75 L158.25 72.75 L161.38 73.00 L165.62 74.12 L167.38 75.00 L170.25 77.00 L172.25 78.88 L174.62 82.00 L175.88 84.50 L176.12 86.25 L175.88 86.62 L174.62 87.00 L140.62 87.00 L138.50 86.75 L138.12 86.25Z"/></g><g clip-path="url(#corte-i)"><path class="lt l-i" style="--k:2" d="M255.12 51.00 L228.00 50.88 L225.50 51.25 L224.12 52.88 L224.00 136.00 L224.50 137.38 L225.50 138.12 L226.88 138.38 L228.75 137.12 L231.75 133.38 L232.25 132.38 L235.00 129.38 L242.00 120.38 L245.62 116.38 L248.12 113.00 L249.75 111.38 L256.88 102.62 L257.00 52.88 L256.75 52.25Z"/></g><path class="lt l-pingo" d="M225.00 13.50 L224.25 15.75 L224.38 37.12 L225.12 38.75 L227.25 39.50 L254.25 39.50 L255.62 39.00 L256.50 38.12 L256.88 36.75 L256.88 16.25 L256.62 14.25 L255.75 13.00 L254.50 12.62 L226.88 12.62 L225.88 12.88Z"/><g clip-path="url(#corte-eco)"><path class="lt l-eco" style="--k:0" d="M263.75 122.00 L262.12 123.50 L252.62 135.50 L244.25 145.38 L242.38 148.25 L242.38 191.38 L243.62 192.88 L246.88 193.25 L296.25 193.00 L297.38 192.12 L297.88 190.75 L297.75 181.62 L296.25 180.12 L260.62 180.00 L259.25 179.00 L258.88 178.12 L258.88 164.50 L259.50 163.62 L261.00 163.38 L289.12 163.50 L290.38 163.25 L291.62 162.50 L292.00 161.25 L292.00 152.62 L291.12 151.12 L289.50 150.50 L259.62 150.50 L258.88 149.38 L258.75 137.62 L259.12 136.25 L260.62 135.00 L295.12 134.75 L296.00 133.75 L296.50 132.62 L296.62 126.25 L296.38 123.62 L295.62 122.25 L294.00 121.75 L264.50 121.75Z"/><path class="lt l-eco" style="--k:1" d="M332.88 122.12 L325.50 125.12 L319.38 129.25 L314.12 134.62 L312.25 137.25 L310.12 141.00 L308.00 146.38 L308.00 147.50 L307.12 150.12 L306.62 154.50 L306.62 160.00 L307.00 164.25 L307.88 167.00 L308.12 169.12 L308.88 170.50 L309.12 171.75 L309.88 172.88 L310.25 174.25 L312.25 177.62 L316.00 182.50 L320.62 186.75 L323.50 188.75 L329.00 191.62 L332.75 192.88 L334.62 193.12 L337.00 193.88 L341.25 194.12 L343.00 194.50 L347.50 194.50 L354.50 193.75 L358.12 192.88 L363.38 190.88 L368.75 187.62 L371.75 185.12 L373.88 182.75 L374.00 181.62 L373.75 180.88 L367.00 174.38 L364.88 173.00 L363.38 173.25 L360.25 175.88 L357.50 177.75 L352.12 180.00 L347.62 180.50 L343.88 180.50 L340.38 180.00 L337.00 178.88 L333.12 176.88 L331.50 175.75 L328.00 172.25 L326.00 169.38 L325.00 167.38 L324.75 165.88 L323.88 163.75 L323.75 161.62 L323.25 160.00 L323.25 155.25 L324.00 150.38 L326.12 145.50 L329.00 141.62 L332.88 138.25 L336.75 136.12 L338.62 135.75 L340.00 135.12 L344.25 134.50 L347.75 134.50 L351.62 135.00 L353.38 135.75 L354.88 136.00 L357.25 137.12 L361.62 140.12 L363.12 141.62 L365.00 141.88 L367.62 139.88 L372.62 135.25 L373.75 133.75 L373.75 132.00 L372.38 130.25 L365.62 125.25 L363.38 124.12 L362.12 123.88 L360.75 123.00 L355.38 121.38 L348.00 120.50 L342.88 120.50 L336.38 121.25 L334.62 121.88Z"/><path class="lt l-eco" style="--k:2" d="M421.00 120.38 L412.50 120.88 L406.62 122.12 L399.38 125.12 L393.38 129.12 L388.25 134.25 L386.12 137.00 L384.25 140.12 L382.12 144.75 L381.62 147.50 L381.00 149.00 L380.12 155.00 L380.25 161.38 L381.00 165.88 L382.12 170.00 L385.00 176.25 L387.00 179.25 L389.88 182.62 L393.12 185.75 L395.25 187.38 L401.12 190.75 L403.38 191.75 L404.88 192.00 L407.50 193.00 L410.62 193.75 L415.75 194.38 L423.38 194.38 L428.38 193.75 L429.62 193.25 L431.88 192.88 L433.75 192.00 L435.25 191.75 L436.25 191.12 L437.38 190.88 L438.50 190.00 L439.75 189.62 L443.38 187.38 L446.75 184.62 L450.75 180.38 L452.88 177.50 L455.75 172.00 L457.75 166.12 L458.50 159.38 L458.25 152.50 L457.75 148.88 L457.00 146.88 L456.75 145.25 L453.62 138.88 L449.62 133.25 L444.12 128.25 L441.25 126.25 L437.25 124.12 L436.00 123.88 L434.88 123.12 L431.75 122.00 L430.25 121.88 L427.12 121.00ZM419.12 134.38 L424.88 135.00 L428.12 136.00 L432.12 138.12 L434.50 140.00 L437.88 143.75 L439.88 147.25 L440.00 148.25 L440.75 149.62 L441.00 151.25 L441.50 152.38 L441.88 154.88 L441.75 161.50 L441.12 163.12 L440.75 165.25 L438.75 169.75 L436.38 173.00 L433.62 175.62 L430.12 178.00 L425.50 179.88 L420.50 180.50 L416.38 180.38 L412.25 179.62 L407.75 177.62 L404.00 174.88 L401.12 171.62 L399.00 168.12 L398.00 165.75 L397.12 161.75 L396.88 159.25 L397.00 153.88 L397.88 149.62 L400.12 144.75 L401.75 142.62 L404.25 140.00 L406.75 138.00 L410.12 136.12 L414.00 135.00Z"/></g></svg></div></figure>
+  </div>
+
+  <section class="cab wrap">
+    <h1>Zei Eco <span>extensão de marca</span></h1>
+    <div>
+      <p>Uma ecobag de <strong>tecido PET reciclado</strong> para o Zei, o app de lista de compras: resistente, espaçosa e fácil de levar, para incentivar compras mais sustentáveis no supermercado.</p>
+      <p>A sacola leva o azul do app e frutas desenhadas, e a campanha ocupa o Instagram, a rua e o próprio app.</p>
+      <details>
+        <summary>&amp; Mais informações</summary>
+        <dl class="ficha"><dt>Projeto</dt><dd>Zei Eco</dd><dt>Meu papel</dt><dd>Design gráfico e direção de arte</dd><dt>Entregas</dt><dd>Ecobag, posts, mídia de rua e telas do app</dd><dt>Ferramentas</dt><dd>Illustrator</dd></dl>
+      </details>
+    </div>
+  </section>
+
+  <!-- mesma ordem do Behance: briefing, moodboard, paleta, esboços, vetorização, pesquisa e a campanha -->
+  <section class="meio wrap"><span class="rotulo">Processo</span><p>Antes do desenho, o briefing: <span>material, normas, fornecedores e concorrentes.</span></p></section>
+  <div class="grade wrap">
+    <figure class="m peca texto" style="--ar:1394/2860"><div class="dentro"><img src="img/design/zei-eco/briefing.webp" width="1394" height="2860" alt="Briefing do projeto. Objetivo: desenvolver uma sacola reutilizável e eco-friendly para supermercados, resistente, espaçosa e fácil de transportar. Considerações: materiais duráveis e sustentáveis, tamanhos ideais e estratégias de reutilização. Normas: o tecido PET reciclado deve atender às normas de segurança para transporte de alimentos. Análise de design: personalização, durabilidade das cores, impressão por serigrafia, transfer, digital ou bordado, destacando a origem sustentável. Fabricantes: Alibaba, de 500 a 4999 sacolas a R$ 1,26 cada, e Planeta Ecobag, de 500 a 1000 a R$ 4,10 cada. Concorrentes: Bríndice, Arg Ecobag, Eco Brindes e Sacola Ecológica." loading="lazy"></div><figcaption>O briefing completo: objetivo, normas, análise de design, fabricantes e concorrentes</figcaption></figure>
+  </div>
+  <div class="wrap so-cel"><div class="blocos"><div class="bloco" style="--k:0"><div class="num">01</div><h3>Material</h3><p>Tecido PET reciclado, conferindo as normas de segurança para transportar alimentos no supermercado.</p></div><div class="bloco" style="--k:1"><div class="num">02</div><h3>Impressão</h3><p>Serigrafia, transfer, impressão digital ou bordado: a arte foi pensada para funcionar em qualquer um.</p></div><div class="bloco" style="--k:2"><div class="num">03</div><h3>Fornecedores</h3><p>Alibaba: de 500 a 4.999&nbsp;sacolas, R$&nbsp;1,26 cada.<br>Planeta Ecobag: de 500 a 1.000, R$&nbsp;4,10 cada.</p></div><div class="bloco" style="--k:3"><div class="num">04</div><h3>Concorrentes</h3><p>Bríndice, Arg Ecobag, Eco Brindes e Sacola Ecológica.</p></div></div></div>
+  <div class="grade wrap" style="margin-top: var(--gap)">
+    <figure class="m peca" style="--ar:1285/1984"><div class="dentro"><img src="img/design/zei-eco/moodboard.webp" width="1285" height="1984" alt="Moodboard com ecobags e sacolas estampadas de várias marcas" loading="lazy"></div><figcaption>Moodboard: ecobags e embalagens de referência</figcaption></figure>
+  </div>
+
+  <section class="meio wrap"><span class="rotulo">Cores</span><p>O azul do app vira a cor da sacola, <span>e as frutas trazem o amarelo, o verde e o vermelho do mercado.</span></p></section>
+  <div class="wrap"><div class="paleta"><div class="cor" style="--c:#1759FF;--k:0"><b>Azul Zei</b><span>#1759FF</span></div><div class="cor" style="--c:#FBBE2F;--k:1;--t:#14182a"><b>Amarelo</b><span>#FBBE2F</span></div><div class="cor" style="--c:#8ABB7F;--k:2;--t:#14182a"><b>Verde</b><span>#8ABB7F</span></div><div class="cor" style="--c:#E93031;--k:3"><b>Vermelho</b><span>#E93031</span></div><div class="cor" style="--c:#F9F9F9;--k:4;--t:#14182a;box-shadow:inset 0 0 0 1px var(--line)"><b>Branco</b><span>#F9F9F9</span></div></div></div>
+
+  <div class="grade wrap" style="margin-top: clamp(48px, 6vw, 96px)">
+    <figure class="m peca" style="--ar:1349/606"><div class="dentro"><img src="img/design/zei-eco/esbocos.webp" width="1349" height="606" alt="Três folhas com os esboços à mão da sacola e da estampa" loading="lazy"></div><figcaption>Os primeiros esboços, no papel</figcaption></figure>
+    <div class="par" style="--cols:minmax(0,0.5425fr) minmax(0,1.3827fr);--soma:1.9252"><figure class="m peca" style="--ar:1187/2188"><div class="dentro"><img src="img/design/zei-eco/vetorizacao.webp" width="1187" height="2188" alt="Estudos vetoriais da estampa: o logo Zei Eco Bag com melancia, laranja e limão" loading="lazy"></div><figcaption>Vetorização: as frutas e o logo viram estampa</figcaption></figure><figure class="m peca" style="--ar:1214/878"><div class="dentro"><img src="img/design/zei-eco/pesquisa.webp" width="1214" height="878" alt="Gráfico de barras da pesquisa de campo: V1 com 5 votos, V2 com 13, V3 com 1, V4 com 12, V5 com 1 e V6 com 15" loading="lazy"></div><figcaption>Pesquisa de campo: votos em seis versões da arte, e a V6 ficou em primeiro</figcaption></figure></div>
+  </div>
+
+  <section class="meio wrap"><span class="rotulo">Campanha</span><p>A sacola chega às pessoas: <span>no Instagram, na rua e dentro do app.</span></p></section>
+  <div class="grade wrap">
+    <figure class="m peca" style="--ar:1400/1330"><div class="dentro"><img src="img/design/zei-eco/instagram.webp" width="1400" height="1330" alt="Post e story do Zei no Instagram com a ecobag Zei Eco, de frutas coloridas" loading="lazy"></div><figcaption>A ecobag no post e no story do Zei</figcaption></figure>
+    <figure class="m peca" style="--ar:1400/545"><div class="dentro"><img src="img/design/zei-eco/outdoor.webp" width="1400" height="545" alt="Outdoor da Zei Eco: o logo, a frase Sacola zei na mão e as frutas sobre o azul e o marinho" loading="lazy"></div><figcaption>Outdoor da campanha</figcaption></figure>
+    <div class="par" style="--cols:minmax(0,0.9365fr) minmax(0,0.8363fr);--soma:1.7728"><figure class="m peca" style="--ar:1400/1495"><div class="dentro"><img src="img/design/zei-eco/rua.webp" width="1400" height="1495" alt="Um ciclista passa pelo muro branco e, embaixo, a fachada com os cartazes da ecobag" loading="lazy"></div><figcaption>A campanha no muro e na fachada</figcaption></figure><figure class="m peca" style="--ar:1400/1674"><div class="dentro"><img src="img/design/zei-eco/app.webp" width="1400" height="1674" alt="Dois celulares com o app Zei: a tela de boas-vindas da Zei Eco Bags e o logo no azul da marca" loading="lazy"></div><figcaption>O app recebe a sacola: escolha sustentável</figcaption></figure></div>
+  </div>
+
+  <div class="grade wrap" style="margin-top: clamp(48px, 6vw, 96px)">
+    <figure class="m fecho" style="--ar:21/9;--ar-m:4/3;--alto:0.7576;--chao:0.7396" aria-hidden="true"><div class="dentro"><div class="luz"></div><svg class="carrinho" viewBox="7.8 14.5 111.4 84.4" aria-hidden="true"><g class="ca-corpo" style="transform-origin:78.5px 96.9px"><g transform="rotate(-2.53 78.49 91.59)"><path fill-rule="evenodd" d="M36.50 17.00 L30.62 24.75 L30.25 25.50 L30.38 26.00 L30.75 26.25 L44.88 26.25 L45.50 26.75 L45.38 27.62 L11.25 71.88 L9.75 74.88 L9.88 76.88 L10.62 78.50 L12.12 79.88 L13.62 80.50 L35.75 81.38 L41.62 81.88 L73.62 83.25 L74.88 83.50 L76.75 83.38 L90.00 84.12 L90.62 83.88 L96.88 75.62 L96.62 74.88 L91.62 74.38 L25.62 71.25 L25.00 70.88 L24.88 70.25 L26.88 67.75 L28.25 67.12 L103.88 58.50 L106.38 56.75 L116.50 43.50 L117.00 41.88 L117.00 40.00 L115.88 37.62 L114.38 36.38 L112.25 35.62 L58.62 28.12 L58.12 27.62 L58.12 27.12 L60.75 23.38 L61.12 21.00 L60.38 18.75 L59.12 17.50 L57.75 16.75 L37.62 16.50Z"/><circle cx="19.32" cy="88.97" r="5.25"/><circle cx="78.49" cy="91.59" r="5.28"/></g></g></svg><i class="chao"></i></div></figure>
+  </div>
+
+  <section class="wrap">
+    <div class="creditos"><dl><div><dt>Projeto</dt><dd>Zei Eco</dd></div><div><dt>Meu papel</dt><dd>Design gráfico e direção de arte</dd></div><div><dt>Entregas</dt><dd>Ecobag e campanha</dd></div></dl></div>
+    <nav class="navega" aria-label="Outros projetos">
+      <a href="design.html#projetos"><small>← Voltar</small><b>Todos os projetos</b></a>
+      <a href="minas-mais.html"><small>Próximo projeto →</small><b>Drogaria Minas Mais</b></a>
+    </nav>
+    <footer class="rodape"><span>© 2026 Isabela Abdenor</span><span>Vitória, ES</span></footer>
+  </section>
+</main>
+
+<script>
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.querySelector('.bar');
+  addEventListener('scroll', () => bar.classList.toggle('rolou', scrollY > 8), { passive: true });
+
+  // banner: o logo se monta assim que a página abre; depois respira devagar
+  const topo = document.querySelector('.topo-z');
+  const monta = () => { topo.classList.add('monta'); setTimeout(() => topo.classList.add('pronto'), 3600); };
+  document.fonts && document.fonts.ready ? document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(monta))) : monta();
+  new IntersectionObserver(es => es.forEach(e => topo.classList.toggle('ativo', e.isIntersecting))).observe(topo);
+
+  // fecho: o carrinho entra quando a faixa aparece bem na tela
+  const fecho = document.querySelector('.fecho'); let longe;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { clearTimeout(longe); fecho.classList.add('roda'); }
+    else longe = setTimeout(() => fecho.classList.remove('roda'), 2500);
+  }), { threshold: .6 }).observe(fecho);
+
+  // blocos: a cortina abre quando aparecem (com reserva para rolagem rápida)
+  const abre = el => el.classList.add('in');
+  const alvos = [...document.querySelectorAll('.m, .paleta, .blocos')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { abre(e.target); io.unobserve(e.target); } }), { threshold: .12 });
+  alvos.forEach(f => io.observe(f));
+  const confere = () => alvos.forEach(f => { if (!f.classList.contains('in') && f.getBoundingClientRect().top < innerHeight * .9) abre(f); });
+  addEventListener('scroll', confere, { passive: true }); addEventListener('load', confere);
+
+</script>
+
+<script src="fx.js"></script>
+</body>
+</html>
