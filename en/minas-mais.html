@@ -390,6 +390,10 @@
     .m .dentro { clip-path: none; } .m .dentro > * { transform: none !important; }
     .abertura { display: none; }
   }
+
+  /* títulos: entrelinha mais aberta, para as linhas de um título não se encostarem (mais ainda no celular) */
+  :is(h1, h2) { line-height: 1.04 !important; }
+  @media (max-width: 760px) { :is(h1, h2) { line-height: 1.1 !important; } }
 </style>
 <link rel="alternate" hreflang="pt-BR" href="https://isabelaabdenor.com.br/minas-mais.html">
 <link rel="alternate" hreflang="en" href="https://isabelaabdenor.com.br/en/minas-mais.html">
