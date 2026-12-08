@@ -442,9 +442,9 @@
     .banner { aspect-ratio: 3 / 4; background: #1d5a96; }
     .banner .camada { display: none; } .banner .camada.vert { display: block; }
     .banner .vert .foto { object-position: 50% 0%; }
-    /* a cabeça dela, recortada, passa por cima do título */
+    /* ela, recortada, fica na frente da fita e a cabeça passa por cima do título */
     .banner .cabeca { z-index: 5; pointer-events: none; }
-    .banner .foto { object-position: 78% 50%; } .banner .fita { display: none; }
+    .banner .foto { object-position: 78% 50%; } .banner .fita { display: none; } .banner .fita-v .fita { display: block; }
     /* texto no céu: logo e pílula numa linha, título em duas linhas embaixo */
     .banner .txt { left: 7cqw; top: 7cqw; translate: none; width: 86cqw; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 3cqw; }
     .banner .marca { grid-area: 1 / 1; width: 19cqw; margin: 0; }
@@ -522,7 +522,8 @@
       <div class="camada" data-f="1.1"><svg class="fita " viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#3550b4"/><stop offset=".5" stop-color="#8a2f9e"/><stop offset="1" stop-color="#e0117f"/></linearGradient></defs><path pathLength="1" d="M -120 860 C 260 780 420 520 700 470 C 980 420 1080 700 1300 640 C 1480 590 1560 380 1760 300" stroke="url(#fa)" stroke-width="140" fill="none" stroke-linecap="round"/></svg></div>
       <div class="camada" data-f="1.6"><img class="foto pessoa" src="../img/design/eventpay/banner-pessoa.webp" alt="" width="2200" height="1228"></div>
       <div class="camada vert"><img class="foto fundo" src="../img/design/eventpay/banner-vertical.webp" alt="" width="1200" height="1607" loading="lazy"></div>
-      <div class="camada vert cabeca"><img class="foto" src="../img/design/eventpay/banner-vertical-cabeca.webp" alt="" width="1200" height="1607" loading="lazy"></div>
+      <div class="camada vert fita-v"><svg class="fita " viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fv" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#3550b4"/><stop offset=".5" stop-color="#8a2f9e"/><stop offset="1" stop-color="#e0117f"/></linearGradient></defs><path pathLength="1" d="M -120 1130 C 80 1060 160 880 300 820 C 470 750 620 930 1020 700" stroke="url(#fv)" stroke-width="120" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="camada vert cabeca"><img class="foto" src="../img/design/eventpay/banner-vertical-recorte.webp" alt="" width="1200" height="1607" loading="lazy"></div>
       <div class="txt">
         <img class="marca" src="../img/design/eventpay/logo-branco.webp" alt="Eventpay" width="1200" height="299">
         <h2><span class="ln"><span style="--k:0">Your class</span></span><span class="ln"><span style="--k:1">is already</span></span><span class="ln"><span style="--k:2">here.</span></span></h2>
