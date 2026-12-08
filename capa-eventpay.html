@@ -483,6 +483,8 @@
 
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2f7cbd; }
   .palco.banner { position: fixed; inset: 0; aspect-ratio: auto !important; border-radius: 0; }
+  /* cartão mais alto que o banner: a foto anda para a direita, longe do título e da pílula */
+  @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/4) { .banner .foto { object-position: 40% 50%; } }
 </style></head>
 <body>
 <div class="palco banner" aria-hidden="true" data-x="Banner da Eventpay: uma estudante ri olhando o celular, com a frase Sua turma já está aqui">
