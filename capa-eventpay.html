@@ -436,12 +436,16 @@
     /* no celular: a mesma foto numa versão vertical (expandida para cima), com céu limpo para o texto; sem tarja e sem degradê */
     .banner { aspect-ratio: 3 / 4; background: #1d5a96; }
     .banner .camada { display: none; } .banner .camada.vert { display: block; }
-    .banner .vert .foto { object-position: 50% 100%; }
+    .banner .vert .foto { object-position: 50% 0%; }
+    /* a cabeça dela, recortada, passa por cima do título */
+    .banner .cabeca { z-index: 5; pointer-events: none; }
     .banner .foto { object-position: 78% 50%; } .banner .fita { display: none; }
     /* texto no céu: logo e pílula numa linha, título em duas linhas embaixo */
     .banner .txt { left: 7cqw; top: 7cqw; translate: none; width: 86cqw; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 3cqw; }
     .banner .marca { grid-area: 1 / 1; width: 19cqw; margin: 0; }
-    .banner h2 { grid-area: 2 / 1 / 3 / 3; margin-top: 6.5cqw; font-size: 9cqw; } .banner h2 .ln { display: inline; } .banner h2 .ln:first-child { display: block; } .banner h2 .ln span { display: inline-block; margin-right: .24em; }
+    .banner h2 { grid-area: 2 / 1 / 3 / 3; margin-top: 8cqw; font-size: 12.6cqw; letter-spacing: -.035em; }
+    /* em inglês a frase é mais longa: letra menor, mesma altura final, para a cabeça cruzar só o alto da segunda linha */
+    :lang(en) .banner h2 { margin-top: 15cqw; font-size: 9.2cqw; } .banner h2 .ln { display: inline; } .banner h2 .ln:first-child { display: block; } .banner h2 .ln span { display: inline-block; margin-right: .24em; }
     .banner .pilula { grid-area: 1 / 2; justify-self: end; margin: 0; font-size: 2.7cqw; padding: 1cqw 2.8cqw 1cqw 1cqw; gap: 1.5cqw; } .banner .rostos img { width: 5.6cqw; height: 5.6cqw; border-width: .45cqw; margin-left: -1.6cqw; }
     .banner .lado, .banner .app { display: none; }
     .paleta { grid-template-columns: 1fr 1fr; } .cor { aspect-ratio: 4 / 3; }
@@ -501,6 +505,7 @@
       <div class="camada" data-f="1.1"><svg class="fita " viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#3550b4"/><stop offset=".5" stop-color="#8a2f9e"/><stop offset="1" stop-color="#e0117f"/></linearGradient></defs><path pathLength="1" d="M -120 860 C 260 780 420 520 700 470 C 980 420 1080 700 1300 640 C 1480 590 1560 380 1760 300" stroke="url(#fa)" stroke-width="140" fill="none" stroke-linecap="round"/></svg></div>
       <div class="camada" data-f="1.6"><img class="foto pessoa" src="img/design/eventpay/banner-pessoa.webp" alt="" width="2200" height="1228"></div>
       <div class="camada vert"><img class="foto fundo" src="img/design/eventpay/banner-vertical.webp" alt="" width="1200" height="1607" loading="lazy"></div>
+      <div class="camada vert cabeca"><img class="foto" src="img/design/eventpay/banner-vertical-cabeca.webp" alt="" width="1200" height="1607" loading="lazy"></div>
       <div class="txt">
         <img class="marca" src="img/design/eventpay/logo-branco.webp" alt="Eventpay" width="1200" height="299">
         <h2><span class="ln"><span style="--k:0">Sua turma</span></span><span class="ln"><span style="--k:1">já está</span></span><span class="ln"><span style="--k:2">aqui.</span></span></h2>
