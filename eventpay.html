@@ -443,8 +443,11 @@
     .banner .camada { display: none; } .banner .camada.vert { display: block; }
     .banner .vert .foto { object-position: 50% 100%; }
     .banner .foto { object-position: 78% 50%; } .banner .fita { display: none; }
-    .banner .txt { left: 7cqw; top: 7cqw; translate: none; width: 86cqw; } .banner .marca { width: 17cqw; margin-bottom: 2.6cqw; } .banner h2 { font-size: 7.4cqw; } .banner h2 .ln { display: inline; } .banner h2 .ln span { display: inline-block; margin-right: .24em; }
-    .banner .pilula { font-size: 2.6cqw; padding: 1cqw 2.8cqw 1cqw 1cqw; gap: 1.5cqw; margin-top: 3.2cqw; } .banner .rostos img { width: 5.6cqw; height: 5.6cqw; border-width: .45cqw; margin-left: -1.6cqw; }
+    /* texto no céu: logo e pílula numa linha, título em duas linhas embaixo */
+    .banner .txt { left: 7cqw; top: 7cqw; translate: none; width: 86cqw; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 3cqw; }
+    .banner .marca { grid-area: 1 / 1; width: 19cqw; margin: 0; }
+    .banner h2 { grid-area: 2 / 1 / 3 / 3; margin-top: 6.5cqw; font-size: 9cqw; } .banner h2 .ln { display: inline; } .banner h2 .ln:first-child { display: block; } .banner h2 .ln span { display: inline-block; margin-right: .24em; }
+    .banner .pilula { grid-area: 1 / 2; justify-self: end; margin: 0; font-size: 2.7cqw; padding: 1cqw 2.8cqw 1cqw 1cqw; gap: 1.5cqw; } .banner .rostos img { width: 5.6cqw; height: 5.6cqw; border-width: .45cqw; margin-left: -1.6cqw; }
     .banner .lado, .banner .app { display: none; }
     .paleta { grid-template-columns: 1fr 1fr; } .cor { aspect-ratio: 4 / 3; }
     .dupla, .monta { grid-template-columns: 1fr; } .passos { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
