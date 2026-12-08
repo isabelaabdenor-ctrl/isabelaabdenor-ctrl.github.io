@@ -483,6 +483,10 @@
     .fita path { stroke-dashoffset: 0 !important; } .banner h2 .ln span, .banner .fundo { transform: none !important; }
   }
 
+  /* títulos: entrelinha mais aberta, para as linhas de um título não se encostarem (mais ainda no celular) */
+  :is(h1, h2) { line-height: 1.04 !important; }
+  @media (max-width: 760px) { :is(h1, h2) { line-height: 1.1 !important; } }
+
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2f7cbd; }
   .palco.banner { position: fixed; inset: 0; aspect-ratio: auto !important; border-radius: 0; }
   /* cartão mais alto que o banner: a foto anda para a direita, longe do título e da pílula */

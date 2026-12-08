@@ -455,3 +455,7 @@ p, li, dd, figcaption, blockquote, .lead, .callout p { text-wrap: pretty; }
 .split .iph { max-width: 340px; }
 .compare .iph { width: min(100%, 300px); }
 @media (max-width: 760px) { .compare .iph { width: min(100%, 280px); margin-inline: auto; } }
+
+  /* títulos: entrelinha mais aberta, para as linhas de um título não se encostarem (mais ainda no celular) */
+  :is(h1, h2) { line-height: 1.04 !important; }
+  @media (max-width: 760px) { :is(h1, h2) { line-height: 1.1 !important; } }

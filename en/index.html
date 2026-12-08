@@ -164,6 +164,10 @@
 
   /* escala maior em telas grandes: tudo cresce junto (2026-12-02) */
   @media (min-width: 1500px) { html { font-size: calc(16px + (100vw - 1500px) * .0065); } }
+
+  /* títulos: entrelinha mais aberta, para as linhas de um título não se encostarem (mais ainda no celular) */
+  h2 { line-height: 1.04 !important; }
+  @media (max-width: 760px) { h2 { line-height: 1.1 !important; } }
 </style>
 <link rel="alternate" hreflang="pt-BR" href="https://isabelaabdenor.com.br/">
 <link rel="alternate" hreflang="en" href="https://isabelaabdenor.com.br/en/">

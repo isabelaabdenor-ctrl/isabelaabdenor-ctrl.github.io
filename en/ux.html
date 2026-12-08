@@ -687,6 +687,10 @@
   @media (max-width: 760px) { .empilha > .case { --larg: .93; } }
   @media (max-width: 760px) { .empilha > .case > .info { position: absolute !important; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); } }
   /* ===== fim da pilha ===== */
+
+  /* títulos: entrelinha mais aberta, para as linhas de um título não se encostarem (mais ainda no celular) */
+  :is(h1, h2) { line-height: 1.04 !important; }
+  @media (max-width: 760px) { :is(h1, h2) { line-height: 1.1 !important; } }
 </style>
 <script>
   // a abertura dos cases roda em toda visita (mais rápida a partir da segunda vez na mesma sessão)
