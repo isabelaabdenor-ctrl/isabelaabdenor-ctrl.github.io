@@ -241,44 +241,9 @@
   .meio p { margin: 0; font-size: clamp(1.3rem, 2.4vw, 2.5rem); line-height: 1.25; letter-spacing: -.02em; max-width: 30ch; }
   .meio p span { color: var(--dim); }
 
-  /* cena de Natal: apresentação no celular e depois no computador, palco escuro com brilho vermelho embaixo */
-  .natal .dentro { container-type: inline-size; background: linear-gradient(180deg, #0c0707 0%, #140808 34%, #3d070b 58%, #a80c14 80%, #f0442f 100%); }
-  .nt-linhas { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: repeating-linear-gradient(90deg, rgba(255, 220, 210, .07) 0 1px, transparent 1px 7.15cqw);
-    -webkit-mask: linear-gradient(180deg, transparent 10%, #000 70%); mask: linear-gradient(180deg, transparent 10%, #000 70%); }
-  .nt-luz { position: absolute; z-index: 0; left: 5%; right: 5%; bottom: -34%; height: 66%; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255, 214, 196, .95), rgba(255, 90, 60, .7) 38%, rgba(227, 18, 27, .35) 66%, rgba(227, 18, 27, 0));
-    filter: blur(2.4cqw); animation: ntRespira 12s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-  @keyframes ntRespira { from { opacity: .8; transform: scale(1); } to { opacity: 1; transform: scale(1.06); } }
-  .nt-marca { position: absolute; z-index: 2; left: 50%; top: 2.6%; width: 8.4cqw; height: auto; translate: -50% 0; opacity: .9; }
-  .nt-cartao { position: absolute; z-index: 1; left: 50%; top: 9.5%; width: 88cqw; height: 77%; translate: -50% 0; border-radius: 2cqw; overflow: hidden;
-    background: linear-gradient(180deg, #fbf8f7 0%, #f6eeec 55%, #efd9d5 100%);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 3cqw 6cqw -2cqw rgba(0, 0, 0, .6); }
-  .nt-cartao::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -48%; height: 85%; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255, 96, 80, .38), rgba(255, 96, 80, 0)); }
-  .nt-passo { position: absolute; inset: 0; z-index: 1; opacity: 0; visibility: hidden; filter: blur(14px); transform: scale(1.04);
-    transition: opacity 1.6s cubic-bezier(.22, 1, .36, 1), filter 1.6s cubic-bezier(.22, 1, .36, 1), transform 2.2s cubic-bezier(.22, 1, .36, 1), visibility 0s 2.2s; }
-  .nt-passo.sai { transform: scale(.97); }
-  .nt-passo.on { opacity: 1; visibility: visible; filter: none; transform: none; transition-delay: .3s, .3s, .3s, 0s; }
-  .nt-tela { overflow: hidden; background: #fff; }
-  .nt-tela > .tela { transform-origin: 0 0; } .nt-web { width: 1440px; } .nt-web .pastas b span:first-child { white-space: nowrap; }
-  /* celular: moldura de iPhone em foto, tela recortada por baixo */
-  .nt-fone { position: absolute; left: 50%; top: 6%; height: 94%; aspect-ratio: 671 / 1362; translate: -50% 0;
-    filter: drop-shadow(0 2.4cqw 2.4cqw rgba(80, 10, 14, .3)); }
-  .nt-fone .nt-tela { position: absolute; left: 7.75%; top: 3.377%; width: 84.65%; height: 93.172%; border-radius: 17.08% / 7.64%; }
-  .nt-moldura { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-  /* computador: monitor fino de alumínio, cliente de e-mail com o e-mail no meio */
-  .nt-monitor { position: absolute; left: 50%; top: 7.5%; width: 53cqw; translate: -50% 0; }
-  .nt-vidro { position: relative; aspect-ratio: 16 / 10; border-radius: 1.3cqw; padding: .55cqw; background: linear-gradient(180deg, #2a2a2c, #111112);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px #cfcfd3, 0 2.6cqw 3.6cqw -1.6cqw rgba(60, 8, 12, .45); }
-  .nt-barra { position: absolute; z-index: 1; left: .55cqw; right: .55cqw; top: .55cqw; height: 2cqw; display: flex; gap: .45cqw; align-items: center; padding-left: 1cqw;
-    border-radius: .8cqw .8cqw 0 0; background: #f2f1f1; border-bottom: 1px solid #e2dfdf; }
-  .nt-barra i { width: .62cqw; height: .62cqw; border-radius: 50%; background: #ff5f57; } .nt-barra i:nth-child(2) { background: #febc2e; } .nt-barra i:nth-child(3) { background: #28c840; }
-  .nt-monitor .nt-tela { position: absolute; left: .55cqw; right: .55cqw; top: 2.55cqw; bottom: .55cqw; border-radius: 0 0 .8cqw .8cqw; background: #ece9e8; }
-  .nt-pe { width: 13cqw; height: 5.2cqw; margin: -.2cqw auto 0; position: relative; z-index: -1;
-    background: linear-gradient(90deg, #b9b9bd, #e9e9ec 30%, #f5f5f7 50%, #e2e2e5 70%, #b2b2b6);
-    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
-  .nt-pe::after { content: ""; position: absolute; left: -8%; right: -8%; bottom: -.5cqw; height: .7cqw; border-radius: 50%; background: rgba(80, 10, 14, .25); filter: blur(4px); }
+  /* cena de Natal: foto do computador na mesa, o webmail encaixado em perspectiva na tela */
+  .natal .dentro { container-type: inline-size; background: #ece6df; }
+  .natal .nt-web { width: 1440px; height: 819px; } .nt-web .pastas b span:first-child { white-space: nowrap; }
   /* webmail: o e-mail de Natal chega no topo da lista, não lido */
   .nt-web .lista div:first-child { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; overflow: hidden;
     transition: max-height 1.2s cubic-bezier(.22, 1, .36, 1), padding 1.2s cubic-bezier(.22, 1, .36, 1), opacity 1s ease .2s, background .6s ease; }
@@ -288,22 +253,14 @@
   .nt-web .corpo-mail { position: relative; }
   .nt-gif { position: absolute; left: 0; top: 3.7096%; width: 100%; height: 38.905%; object-fit: cover; display: block; }
   .nt-web .leitura .rolo { transition: opacity 1s cubic-bezier(.45, 0, .55, 1); }
-  .nt-regua { position: absolute; z-index: 1; left: 50%; bottom: 3.6%; width: 80cqw; height: 1.4cqw; translate: -50% 0;
-    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px .8cqw);
+  .nt-regua { position: absolute; z-index: 3; left: 50%; bottom: 3.6%; width: 44cqw; height: 1cqw; translate: -50% 0;
+    background: repeating-linear-gradient(90deg, rgba(60, 30, 26, .28) 0 1px, transparent 1px .8cqw);
     -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .nt-regua i { position: absolute; top: -.5cqw; bottom: -.5cqw; left: calc(var(--t, 0) * 100%); width: 2px; background: #fff; box-shadow: 0 0 .9cqw 0.2cqw rgba(255, 255, 255, .8); }
-  .natal:not(.ativo) .nt-luz { animation-play-state: paused; }
+  .nt-regua i { position: absolute; top: -.4cqw; bottom: -.4cqw; left: calc(var(--t, 0) * 100%); width: 2px; background: var(--marca); }
   @media (max-width: 860px) {
-    .nt-marca { width: 20cqw; top: 2.4%; }
-    .nt-cartao { top: 11%; width: 92cqw; height: 77%; border-radius: 4cqw; }
-    .nt-monitor { top: 11%; width: 84cqw; }
-    .nt-vidro { border-radius: 2.2cqw; padding: .9cqw; } .nt-barra { left: .9cqw; right: .9cqw; top: .9cqw; height: 3.4cqw; gap: .8cqw; padding-left: 1.8cqw; border-radius: 1.4cqw 1.4cqw 0 0; }
-    .nt-barra i { width: 1.1cqw; height: 1.1cqw; } .nt-monitor .nt-tela { left: .9cqw; right: .9cqw; top: 4.3cqw; bottom: .9cqw; border-radius: 0 0 1.4cqw 1.4cqw; }
-    .nt-pe { width: 20cqw; height: 9cqw; }
-    .nt-web { width: 900px; } .nt-web .corpo { grid-template-columns: 250px 1fr; } .nt-web .pastas { display: none; } .nt-web .busca { max-width: 420px; }
-    .nt-regua { width: 86cqw; height: 2.6cqw; bottom: 3.4%; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px 1.6cqw); }
+    .natal .nt-web { width: 1000px; height: 569px; } .nt-web .corpo { grid-template-columns: 270px 1fr; } .nt-web .pastas { display: none; } .nt-web .busca { max-width: 420px; }
+    .nt-regua { width: 70cqw; height: 2cqw; bottom: 4%; background: repeating-linear-gradient(90deg, rgba(60, 30, 26, .28) 0 1px, transparent 1px 1.6cqw); }
   }
-  @media (prefers-reduced-motion: reduce) { .nt-luz { animation: none; } .nt-passo { transition: none !important; } }
   /* galeria completa */
   .galeria-t { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: clamp(70px, 9vw, 130px) 0 clamp(20px, 3vw, 32px); }
   .galeria-t h2 { margin: 0; font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -.035em; line-height: 1; }
@@ -468,7 +425,7 @@
     <p>At Christmas, the offer arrives in Santa’s hands: <span>an animated banner where the products land in the snow, one at a time.</span></p></section>
 
   <div class="grade wrap">
-    <figure class="m natal anima" style="--ar:16/9;--ar-m:1/1"><div class="dentro"><div class="nt-linhas" aria-hidden="true"></div><div class="nt-luz" aria-hidden="true"></div><img class="nt-marca" src="../img/design/minas-mais/natal-marca.png" alt="Drogarias Minas Mais"><div class="nt-cartao" role="img" aria-label="The Christmas e-mail arriving in the inbox on a computer, being opened and read to the end"><div class="nt-passo nt-pc on"><div class="nt-monitor"><div class="nt-vidro"><div class="nt-barra"><i></i><i></i><i></i></div><div class="nt-tela"><div class="tela nt-web" aria-hidden="true"></div></div></div><div class="nt-pe" aria-hidden="true"></div></div></div></div><div class="nt-regua" aria-hidden="true"><i></i></div></div><figcaption>Christmas offers: the e-mail arriving and being read on a computer</figcaption></figure>
+    <figure class="m natal anima" style="--ar:2752/1536;--ar-m:4/5;--foco-m:50" data-q="29.36,24.219 70.567,24.154 70.64,66.276 29.288,66.276"><div class="dentro"><div class="cena"><div class="tela nt-web" role="img" aria-label="The Christmas e-mail arriving in the inbox on a computer, being opened and read to the end"></div><img class="placa" src="../img/design/minas-mais/cenas/natal-monitor.webp" alt="" loading="lazy" decoding="async"></div><div class="nt-regua" aria-hidden="true"><i></i></div></div><figcaption>Christmas offers: the e-mail arriving and being read on a computer</figcaption></figure>
   </div>
 
   <!-- RESULTADOS: quando houver os números reais (taxa de abertura, cliques, vendas), entram aqui. -->
@@ -630,10 +587,11 @@
     const gif = cm.querySelector('.nt-gif');
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { gif.preload = 'auto'; calmo || gif.play().catch(() => {}); } else gif.pause(); }), { rootMargin: '20% 0px' }).observe(fig);
     linha.querySelector('em').textContent = '9:41'; web.querySelector('.remet em').textContent = 'today, 9:41';
-    // o webmail é desenhado no tamanho real (1440 px de largura; 900 no celular) e reduzido para caber na tela do monitor
-    const caixa = web.parentElement;
-    new ResizeObserver(() => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w) return; const k = w / web.offsetWidth;
-      web.style.transform = `scale(${k})`; web.style.height = h / k + 'px'; }).observe(caixa);
+    // o webmail é desenhado no tamanho real (1440 × 819, a proporção da tela da foto; 1000 × 569 no celular) e encaixado em perspectiva na tela do monitor
+    const cena = fig.querySelector('.cena'), q = fig.dataset.q.split(' ').map(p => p.split(',').map(Number));
+    const ajusta = () => { const w = cena.clientWidth, h = cena.clientHeight; if (!w) return;
+      web.style.transform = matriz(web.offsetWidth, web.offsetHeight, q.map(([x, y]) => [x / 100 * w, y / 100 * h])); };
+    new ResizeObserver(ajusta).observe(cena); ajusta();
     if (calmo) { linha.classList.add('chegou', 'lido', 'on'); return; }
     let feito = 0, total = 1;
     const anda = (ms, f) => new Promise(ok => { let t = 0, ult = 0;
@@ -646,12 +604,14 @@
       if (!im.complete) await new Promise(r => im.addEventListener('load', r, { once: true }));
       for (;;) {
         linha.classList.remove('chegou', 'lido', 'on'); rolo.classList.add('some'); rolo.style.transform = '';
-        const fim = Math.max(0, rolo.scrollHeight - vista.clientHeight), dur = Math.max(12000, fim / 110 * 1000);
+        const mede = () => { const fim = Math.max(0, rolo.scrollHeight - vista.clientHeight); return [fim, Math.max(12000, fim / 110 * 1000)]; };
+        let [fim, dur] = mede();
         feito = 0; total = 1200 + 2200 + 700 + 1800 + dur + 2600 + 1400 + 1400;
         await anda(1200); linha.classList.add('chegou');                   // o e-mail chega, não lido
         await anda(2200); linha.classList.add('on', 'lido');               // é selecionado
         await anda(700); rolo.classList.remove('some');                    // e abre
         await anda(1800);
+        [fim, dur] = mede(); total = 1200 + 2200 + 700 + 1800 + dur + 2600 + 1400 + 1400;   // mede de novo: a imagem já carregou
         await anda(dur, p => rolo.style.transform = `translate3d(0,${-fim * suave(p)}px,0)`);   // lido até o fim
         await anda(2600); rolo.classList.add('some');                      // some devagar e recomeça
         await anda(1400); linha.classList.remove('chegou', 'lido', 'on');
