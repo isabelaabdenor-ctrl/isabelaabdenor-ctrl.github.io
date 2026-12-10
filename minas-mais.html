@@ -261,6 +261,43 @@
     .natal .nt-web { width: 1000px; height: 569px; } .nt-web .corpo { grid-template-columns: 270px 1fr; } .nt-web .pastas { display: none; } .nt-web .busca { max-width: 420px; }
     .nt-regua { width: 70cqw; height: 2cqw; bottom: 4%; background: repeating-linear-gradient(90deg, rgba(60, 30, 26, .28) 0 1px, transparent 1px 1.6cqw); }
   }
+  /* Huggies: o e-mail animado no celular, na mão; o nome e o preço acompanham o produto da vez */
+  .huggies .dentro { container-type: inline-size; background: #8e0a10; }
+  .hg-tela { width: 390px; height: 861px; }
+  .hg-tela .vista { overflow: hidden; background: #e3101a; } .hg-tela .cabeca-mail { background: #fff; }
+  .hg-tela .corpo-mail img, .hg-tela .corpo-mail video { display: block; width: 100%; height: auto; }
+  .hg-txt { position: absolute; z-index: 3; left: 6cqw; top: 50%; translate: 0 -50%; width: 44cqw; color: #fff; pointer-events: none; }
+  .hg-sobre { display: block; font-size: 1.05cqw; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 1.6cqw; }
+  .hg-pilha { display: grid; }
+  .hg-item { grid-area: 1 / 1; }
+  .hg-item b { display: block; font-family: var(--display); font-weight: 900; font-stretch: 118%; font-size: 2.9cqw; line-height: .96; letter-spacing: -.045em; text-transform: uppercase; }
+  .hg-item em { display: block; margin-top: 1.4cqw; font-style: normal; font-family: var(--display); font-weight: 700; font-size: 2.4cqw; letter-spacing: -.02em; }
+  .hg-item s { font-weight: 400; font-size: .55em; opacity: .65; margin-right: .4em; }
+  .hg-item span { display: block; white-space: nowrap; }
+  .hg-item i { display: block; font-style: normal; }
+  /* troca calma: o texto da vez sobe um pouco e esmaece enquanto o próximo já aparece por baixo; nunca fica vazio */
+  .hg-item { opacity: 0; transform: translateY(1.2cqw); transition: opacity .8s cubic-bezier(.45, 0, .55, 1), transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+  .hg-item.on { opacity: 1; transform: none; transition-delay: .35s; }
+  .hg-item.sai { opacity: 0; transform: translateY(-1.2cqw); transition: opacity .55s cubic-bezier(.45, 0, .55, 1), transform .8s cubic-bezier(.45, 0, .55, 1); }
+  .hg-item em u { text-decoration: none; font-variant-numeric: tabular-nums; }
+  .hg-de { text-decoration: line-through; text-decoration-thickness: .08em; }
+  .hg-item strong { font-weight: 700; }
+  .hg-conta { display: flex; gap: 1.2cqw; margin: 2.6cqw 0 0; padding: 0; list-style: none; font-size: .95cqw; font-weight: 500; letter-spacing: .06em; }
+  .hg-conta li { position: relative; width: 4.4cqw; padding-top: .8cqw; opacity: .45; transition: opacity .8s ease; }
+  .hg-conta li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .35); }
+  .hg-conta li i { position: absolute; left: 0; top: -.5px; height: 2px; width: 100%; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+  .hg-conta li.on { opacity: 1; }
+  .hg-conta li.feito i { transform: scaleX(1); }
+  .hg-chip { display: none; }
+  @media (max-width: 860px) {
+    .hg-txt { display: none; }
+    .hg-chip { display: grid; position: absolute; z-index: 3; left: 50%; bottom: 3.2%; translate: -50% 0; }
+    .hg-c { grid-area: 1 / 1; justify-self: center; white-space: nowrap; padding: 1.6cqw 3.4cqw; border-radius: 99px; background: rgba(255, 255, 255, .94); color: #1a1212; font-size: 3.2cqw; font-weight: 500;
+      opacity: 0; transform: translateY(30%); transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+    .hg-c b { color: var(--marca); font-weight: 700; margin-left: .3em; }
+    .hg-c.on { opacity: 1; transform: none; transition-delay: .2s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hg-item, .hg-c { transition: none !important; } }
   /* galeria completa */
   .galeria-t { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: clamp(70px, 9vw, 130px) 0 clamp(20px, 3vw, 32px); }
   .galeria-t h2 { margin: 0; font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -.035em; line-height: 1; }
@@ -426,6 +463,13 @@
 
   <div class="grade wrap">
     <figure class="m natal anima" style="--ar:2752/1536;--ar-m:4/5;--foco-m:50" data-q="29.36,24.219 70.567,24.154 70.64,66.276 29.288,66.276"><div class="dentro"><div class="cena"><div class="tela nt-web" role="img" aria-label="O e-mail de Natal chegando na caixa de entrada do computador, sendo aberto e lido até o fim"></div><img class="placa" src="img/design/minas-mais/cenas/natal-monitor.webp" alt="" loading="lazy" decoding="async"></div><div class="nt-regua" aria-hidden="true"><i></i></div></div><figcaption>Natal de ofertas: o e-mail chegando e sendo lido no computador</figcaption></figure>
+  </div>
+
+  <section class="meio wrap"><span class="rotulo">Huggies</span>
+    <p>Um clique no celular e o produto cai na caixa: <span>quatro ofertas Huggies, uma de cada vez, no ritmo de uma compra pelo celular.</span></p></section>
+
+  <div class="grade wrap">
+    <figure class="m huggies anima" style="--ar:2752/1536;--ar-m:4/5;--foco-m:67" data-q="57.424,11.323 76.548,11.13 76.461,86.979 57.495,86.979"><div class="dentro"><div class="cena"><div class="tela hg-tela" role="img" aria-label="E-mail da Huggies aberto no celular: o produto é clicado e pula para a caixa, um de cada vez"></div><img class="placa" src="img/design/minas-mais/cenas/huggies-mao.webp" alt="" loading="lazy" decoding="async"></div><div class="hg-txt" aria-hidden="true"><small class="hg-sobre">Clicou, caiu na caixa</small><div class="hg-pilha"><div class="hg-item on"><b><span style="--d:0"><i>Fralda Huggies</i></span><span style="--d:1"><i>Tripla Proteção M</i></span></b><em><span style="--d:2"><i><s class="hg-de">R$ 48,90</s> <strong class="hg-por" data-de="48,90" data-por="38,99">R$ <u>38,99</u></strong></i></span></em></div><div class="hg-item"><b><span style="--d:0"><i>Huggies Little</i></span><span style="--d:1"><i>Swimmers G</i></span></b><em><span style="--d:2"><i><s class="hg-de">R$ 54,99</s> <strong class="hg-por" data-de="54,99" data-por="42,99">R$ <u>42,99</u></strong></i></span></em></div><div class="hg-item"><b><span style="--d:0"><i>Sabonete Huggies</i></span><span style="--d:1"><i>Extra Suave</i></span></b><em><span style="--d:2"><i><s class="hg-de">R$ 18,99</s> <strong class="hg-por" data-de="18,99" data-por="16,99">R$ <u>16,99</u></strong></i></span></em></div><div class="hg-item"><b><span style="--d:0"><i>Lenço Huggies</i></span><span style="--d:1"><i>120 unidades</i></span></b><em><span style="--d:2"><i><s class="hg-de">R$ 16,99</s> <strong class="hg-por" data-de="16,99" data-por="14,99">R$ <u>14,99</u></strong></i></span></em></div></div><ol class="hg-conta"><li class=on><i></i>01</li><li><i></i>02</li><li><i></i>03</li><li><i></i>04</li></ol></div><div class="hg-chip" aria-hidden="true"><span class="hg-c on">Fralda Huggies Tripla Proteção M <b>R$ 38,99</b></span><span class="hg-c">Huggies Little Swimmers G <b>R$ 42,99</b></span><span class="hg-c">Sabonete Huggies Extra Suave <b>R$ 16,99</b></span><span class="hg-c">Lenço Huggies 120 unidades <b>R$ 14,99</b></span></div></div><figcaption>Huggies no Natal: o produto é clicado no celular e cai na caixa</figcaption></figure>
   </div>
 
   <!-- RESULTADOS: quando houver os números reais (taxa de abertura, cliques, vendas), entram aqui. -->
@@ -618,6 +662,37 @@
         await anda(1400);
       }
     })();
+  })();
+
+  // Huggies: o e-mail (cabeçalho, banner animado em vídeo e oferta) no celular da foto; o texto ao lado troca com o produto da vez
+  (function () {
+    const fig = document.querySelector('.huggies'); if (!fig) return;
+    const tela = fig.querySelector('.hg-tela'), cena = fig.querySelector('.cena');
+    const H = 'img/design/minas-mais/huggies/';
+    tela.innerHTML = `${status}<div class="nav-mail"><span>‹ Entrada</span><span>⋯</span></div><div class="vista" style="height:${861 - 98}px"><div class="rolo">`
+      + `<div class="cabeca-mail"><h4>Fraldas Huggies por R$ 38,99</h4><div class="remet"><span class="av"><img src="img/design/minas-mais/avatar-minas.png" alt=""></span><div><b>Drogaria Minas Mais</b><span>para mim</span></div><em>10 dez</em></div></div>`
+      + `<div class="corpo-mail"><img src="${H}cabecalho.webp" alt=""><video src="${H}banner.mp4" poster="${H}banner-poster.webp" muted loop playsinline preload="none"></video><img src="${H}oferta.webp" alt=""></div></div></div>`;
+    const q = fig.dataset.q.split(' ').map(p => p.split(',').map(Number));
+    const ajusta = () => { const w = cena.clientWidth, h = cena.clientHeight; if (w) tela.style.transform = matriz(390, 861, q.map(([x, y]) => [x / 100 * w, y / 100 * h])); };
+    new ResizeObserver(ajusta).observe(cena); ajusta();
+    const v = tela.querySelector('video'), itens = [...fig.querySelectorAll('.hg-item')], pontos = [...fig.querySelectorAll('.hg-conta li')], chips = [...fig.querySelectorAll('.hg-c')];
+    const INICIO = [0, 1.9, 4.11, 6.32], FIM = 11.13;        // quando cada produto aparece no banner (s)
+    let atual = 0;
+    const mostra = i => { if (i === atual) return;
+      const velho = itens[atual]; velho.classList.add('sai'); velho.classList.remove('on'); setTimeout(() => velho.classList.remove('sai'), 900);
+      itens[i].classList.add('on'); atual = i;
+      pontos.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('feito', k < i); if (k !== i) p.style.setProperty('--p', 0); });
+      chips.forEach((c, k) => c.classList.toggle('on', k === i)); };
+    if (calmo) { pontos[0].style.setProperty('--p', 1); return; }
+    // a cada quadro: qual produto está no banner e quanto do tempo dele já passou (a barrinha do contador enche)
+    let rodando = false;
+    const quadro = () => { const t = v.currentTime; let i = 0; INICIO.forEach((s, k) => { if (t >= s) i = k; });
+      mostra(i); const fim = INICIO[i + 1] || FIM;
+      pontos[i].style.setProperty('--p', Math.min(1, (t - INICIO[i]) / (fim - INICIO[i])));
+      if (rodando) requestAnimationFrame(quadro); };
+    v.addEventListener('playing', () => { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } });
+    v.addEventListener('pause', () => { rodando = false; });
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe(fig);
   })();
 
   // vitrine: a fila anda um cartão por vez; o do centro acende. As 3 cópias deixam voltar ao começo sem salto.
