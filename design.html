@@ -361,6 +361,7 @@
   .empilha > .work > .media .tag { z-index: 4; }
   .empilha > .work > .media { background: var(--c) !important; }
   .empilha > .work > .media > img { object-fit: cover !important; }
+  .empilha > .work > .media > video { object-fit: cover !important; object-position: 62% 40%; }
   @media (max-width: 760px) {
     .empilha > .work > .media { height: min(calc(100svh - 64px - 10vh - 56px), 120vw) !important; }
     .empilha > .work > .media > img { object-fit: contain !important; object-position: 50% 38%; }
@@ -480,6 +481,9 @@
               {}                                                    → capa provisória animada
      ============================================================ */
   const PROJETOS = [
+    { nome: "Atas do Governo", tipo: "Redes sociais, YouTube e site · resultate", cor: "#001F20", tamanho: "full",
+      link: "atas.html",
+      midia: { video: "img/design/atas/cenas/abertura.mp4", poster: "img/design/atas/cenas/abertura.webp" } },
     { nome: "PME Máquinas", tipo: "Redes sociais · resultate", cor: "#0363a8", tamanho: "full",
       link: "pme.html",
       midia: { img: "img/design/pme/capa-banner.webp", anima: "capa-pme.html" } },
