@@ -45,7 +45,7 @@
   .nome span + span i { animation-delay: .3s; }
   @keyframes sobe { to { transform: none; } }
   .canto { grid-row: 1; font-size: .82rem; color: var(--text); align-self: start; padding-top: .3rem; }
-  .canto.a { grid-column: 2; }
+  .canto.b .ano { margin-right: 1.2rem; }
   .canto.b { grid-column: 3; justify-self: end; display: flex; gap: 1.2rem; align-items: center; }
   .lang a { opacity: .55; }
   .lang a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: .25em; }
@@ -100,7 +100,7 @@
   @media (max-width: 860px) {
     body { overflow: auto; }
     .tela { height: auto; min-height: 100svh; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto auto; row-gap: 1.6rem; }
-    .canto.a { display: none; }
+    .canto.b .ano { display: none; }
     .canto.b { grid-column: 2; }
     .meio { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; }
     .lista { grid-row: 4; }
@@ -210,8 +210,7 @@
 <div class="veu" aria-hidden="true"></div>
 <main class="tela">
   <h1 class="nome" aria-label="Isabela Abdenor"><span><i>Isabela</i></span><span><i>Abdenor</i></span></h1>
-  <span class="canto a aparece" style="--d:.5s">Portfólio 2026</span>
-  <span class="canto b aparece" style="--d:.5s"><span>Vitória, ES</span><span class="lang"><a href="#" aria-current="true">PT</a><a href="en/" lang="en" hreflang="en">EN</a></span></span>
+  <span class="canto b aparece" style="--d:.5s"><span class="ano">Portfólio 2026</span><span>Vitória, ES</span><span class="lang"><a href="#" aria-current="true">PT</a><a href="en/" lang="en" hreflang="en">EN</a></span></span>
 
   <ul class="lista aparece" style="--d:1s">
     <li>Designer e diretora de arte</li>
